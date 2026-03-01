@@ -1,0 +1,42 @@
+.title{
+    text-align:center;
+    color:#7B1E3A;
+    margin-top:20px;
+}
+
+.orders-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    padding:40px;
+}
+
+.order-card{
+    width:260px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    padding:15px;
+}
+
+.preview{
+    height:160px;
+    border-radius:8px;
+    overflow:hidden;
+    margin-bottom:10px;
+}
+
+.preview-body{
+    height:85%;
+}
+
+.preview-border{
+    height:15%;
+}
+
+.status{
+    margin-top:10px;
+    padding:8px;
+    width:100%;
+}

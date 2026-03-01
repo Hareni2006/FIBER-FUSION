@@ -1,0 +1,55 @@
+.title{
+    text-align:center;
+    color:#7B1E3A;
+    margin-top:20px;
+}
+
+.order-box{
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    padding:40px;
+    flex-wrap:wrap;
+}
+
+/* MINI PREVIEW */
+.preview-mini{
+    width:180px;
+    height:260px;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.3);
+}
+
+.mini-body{
+    height:85%;
+}
+
+.mini-border{
+    height:15%;
+}
+
+.details{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+.confirmBtn{
+    margin-top:20px;
+    padding:14px;
+    width:100%;
+    background:#D4AF37;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.success-msg{
+    margin-top:15px;
+    color:green;
+    font-weight:bold;
+    text-align:center;
+}

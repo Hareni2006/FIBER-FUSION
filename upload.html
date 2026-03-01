@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Weave Samples - LoomLink</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/weaver.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-left">
+        <img src="../assets/images/logo.png" class="logo">
+        <h2>Upload Samples</h2>
+    </div>
+</nav>
+
+<section class="upload-section">
+    <h2>Upload Weaving Samples</h2>
+    <input type="file" id="fileUpload" multiple>
+    <button class="btn" onclick="uploadSamples()">Upload</button>
+</section>
+
+<script>
+function uploadSamples() {
+    const files = document.getElementById("fileUpload").files;
+    if(files.length === 0) {
+        alert("Select files to upload!");
+        return;
+    }
+    alert(files.length + " file(s) uploaded successfully ✅");
+}
+</script>
+</body>
+</html>

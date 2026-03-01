@@ -1,0 +1,69 @@
+// GET ORDERS FROM LOCAL STORAGE
+let orders =
+  JSON.parse(localStorage.getItem("loomlinkOrders")) || [];
+
+// PLACE ORDER FUNCTION (Already working)
+function confirmOrder() {
+  // ADD NEW ORDER
+  orders.push(order); // 'order' comes from customization page
+  saveOrders();
+
+  // SUCCESS MESSAGE
+  document.getElementById("successMsg").innerText =
+    "✅ Order placed successfully!";
+
+  // REDIRECT TO DASHBOARD AFTER 3 SECS
+  setTimeout(() => {
+    window.location.href = "dashboard.html";
+  }, 3000);
+}
+
+// SAVE ORDERS
+function saveOrders() {
+  localStorage.setItem("loomlinkOrders", JSON.stringify(orders));
+}
+
+// ================================
+// CUSTOMER ORDER TRACKING
+// Call this on dashboard.html to show order status
+// ================================
+
+function displayCustomerOrders() {
+  const container = document.getElementById("customerOrders");
+  container.innerHTML = ""; // clear
+
+  if (orders.length === 0) {
+    container.innerHTML = "<p>No orders yet.</p>";
+    return;
+  }
+
+  orders.forEach((ord, index) => {
+    const card = document.createElement("div");
+    card.className = "order-card";
+
+    let progressHTML = "";
+    if (ord.status === "Weaving Started") {
+      progressHTML = `
+        <img src="../assets/images/weaving-progress.jpg" 
+        style="width:100%;border-radius:6px;margin-top:8px;">
+      `;
+    } else if (ord.status === "Completed") {
+      progressHTML = `
+        <p style="color:green;font-weight:bold;">✔ Saree Completed</p>
+      `;
+    }
+
+    card.innerHTML = `
+      <p><b>Fabric:</b> ${ord.fabric}</p>
+      <p><b>Pattern:</b> ${ord.pattern}</p>
+      <p><b>Status:</b> <span id="cust-status-${index}">${ord.status || "Pending"}</span></p>
+      ${progressHTML}
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+// ================================
+// CALL THIS FUNCTION ON DASHBOARD LOAD
+// ================================

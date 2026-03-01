@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customize Saree - LoomLink</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/customize.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-left">
+        <img src="../assets/images/logo.png" class="logo">
+        <h2>LoomLink</h2>
+    </div>
+</nav>
+
+<h1 class="title">Design Your Saree</h1>
+
+<section class="custom-container">
+
+    <!-- PREVIEW -->
+    <div class="preview-box">
+        <div id="sareeBody" class="saree-body">
+            <div id="patternLayer" class="pattern-layer"></div>
+        </div>
+        <div id="sareeBorder" class="saree-border"></div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+
+        <label>Body Color</label>
+        <input type="color" id="bodyColor" value="#7B1E3A">
+
+        <label>Border Color</label>
+        <input type="color" id="borderColor" value="#D4AF37">
+
+        <label>Fabric</label>
+        <select id="fabric">
+            <option value="cotton">Cotton</option>
+            <option value="silk">Silk</option>
+        </select>
+
+        <label>Pattern</label>
+        <select id="pattern">
+            <option value="none">Plain</option>
+            <option value="cotton">Cotton Pattern</option>
+            <option value="silk">Silk Texture</option>
+        </select>
+
+        <p><b>Price: </b>₹<span id="priceDisplay">1000</span></p>
+
+        <button class="orderBtn" onclick="placeOrder()">
+            Order & Weave
+        </button>
+
+        <p id="successMsg" style="color:green; font-weight:bold; display:none; margin-top:10px;"></p>
+
+    </div>
+
+</section>
+
+<script>
+// ========== LIVE PREVIEW ==========
+const sareeBody = document.getElementById("sareeBody");
+const sareeBorder = document.getElementById("sareeBorder");
+const patternLayer = document.getElementById("patternLayer");
+const bodyColorInput = document.getElementById("bodyColor");
+const borderColorInput = document.getElementById("borderColor");
+const fabricSelect = document.getElementById("fabric");
+const patternSelect = document.getElementById("pattern");
+const priceDisplay = document.getElementById("priceDisplay");
+
+// Update preview and price on change
+function updatePreview() {
+    sareeBody.style.backgroundColor = bodyColorInput.value;
+    sareeBorder.style.backgroundColor = borderColorInput.value;
+
+    // Pattern layer
+    if(patternSelect.value === "cotton") {
+        patternLayer.style.backgroundImage = "url('../assets/images/cotton-pattern.png')";
+        patternLayer.style.opacity = "0.5";
+    } else if(patternSelect.value === "silk") {
+        patternLayer.style.backgroundImage = "url('../assets/images/silk-pattern.png')";
+        patternLayer.style.opacity = "0.5";
+    } else {
+        patternLayer.style.backgroundImage = "none";
+    }
+
+    // Calculate price dynamically
+    let price = 1000; // base
+    if(fabricSelect.value === "silk") price += 500;
+    if(patternSelect.value === "cotton") price += 200;
+    if(patternSelect.value === "silk") price += 300;
+
+    priceDisplay.innerText = price;
+}
+
+// Attach listeners
+bodyColorInput.addEventListener("input", updatePreview);
+borderColorInput.addEventListener("input", updatePreview);
+fabricSelect.addEventListener("change", updatePreview);
+patternSelect.addEventListener("change", updatePreview);
+
+// Initialize preview
+updatePreview();
+
+// ========== ORDERS ==========
+let orders = JSON.parse(localStorage.getItem("loomlinkOrders")) || [];
+
+function placeOrder() {
+    const order = {
+        bodyColor: bodyColorInput.value,
+        borderColor: borderColorInput.value,
+        fabric: fabricSelect.value,
+        pattern: patternSelect.value,
+        price: parseInt(priceDisplay.innerText),
+        status: "Pending"
+    };
+
+    orders.push(order);
+    localStorage.setItem("loomlinkOrders", JSON.stringify(orders));
+
+    // Show success message
+    const successMsg = document.getElementById("successMsg");
+    successMsg.innerText = "✅ Order placed successfully!";
+    successMsg.style.display = "block";
+
+    // Redirect to dashboard after 3 seconds
+    setTimeout(() => {
+        window.location.href = "dashboard.html";
+    }, 3000);
+}
+</script>
+
+</body>
+</html>
